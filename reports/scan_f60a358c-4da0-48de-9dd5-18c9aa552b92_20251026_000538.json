@@ -1,0 +1,145 @@
+{
+  "target": "https://chat.deepseek.com",
+  "scan_config": {
+    "max_depth": 2,
+    "max_threads": 10,
+    "aggressive_mode": true,
+    "timeout": 15
+  },
+  "scan_date": "2025-10-25T23:05:29.384236Z",
+  "passive_recon": {
+    "tls_info": {
+      "not_before": null,
+      "not_after": null,
+      "subject": {},
+      "issuer": {},
+      "cipher": [
+        "TLS_AES_256_GCM_SHA384",
+        "TLSv1.3",
+        256
+      ],
+      "expires_soon": false
+    },
+    "common_paths": [
+      {
+        "path": "https://chat.deepseek.com/.env",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/.htpasswd",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/.git/HEAD",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/.git/config",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/config.php.bak",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/wp-config.php.bak",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/backup.zip",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/backup.tar.gz",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/db.sql",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/dump.sql",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/readme.html",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/server-status",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/robots.txt",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/sitemap.xml",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/admin/",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/phpinfo.php",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/test/",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/debug/",
+        "status": 403,
+        "exists": false
+      },
+      {
+        "path": "https://chat.deepseek.com/.DS_Store",
+        "status": 403,
+        "exists": false
+      }
+    ]
+  },
+  "discovered_urls": [],
+  "vulnerabilities": {
+    "critical": [],
+    "high": [],
+    "medium": [],
+    "low": [],
+    "info": []
+  },
+  "security_headers": {},
+  "summary": {
+    "target": "https://chat.deepseek.com",
+    "scan_date": "2025-10-25T23:05:38.844947Z",
+    "urls_discovered": 0,
+    "urls_tested": 1,
+    "vulnerability_counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "total_vulnerabilities": 0,
+    "risk_level": "INFO"
+  }
+}

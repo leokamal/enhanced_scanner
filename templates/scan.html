@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+
+{% block title %}Nouveau Scan - Security Scanner Pro{% endblock %}
+
+{% block content %}
+<div class="scan-container">
+    <div class="scan-header">
+        <h1><i class="fas fa-search"></i> Nouveau Scan de Sécurité</h1>
+        <p>Configurez et lancez un scan de sécurité personnalisé</p>
+    </div>
+
+    <div class="scan-form-container">
+        <form id="scanForm" class="scan-form">
+            <div class="form-group">
+                <label for="target">
+                    <i class="fas fa-globe"></i>
+                    URL Cible
+                </label>
+                <input type="url" id="target" name="target" required 
+                       placeholder="https://example.com" class="form-control">
+                <small class="form-text">Entrez l'URL complète du site à scanner</small>
+            </div>
+
+            <div class="form-group">
+                <label for="scan_type">
+                    <i class="fas fa-cog"></i>
+                    Type de Scan
+                </label>
+                <select id="scan_type" name="scan_type" class="form-control">
+                    <option value="full">Scan Complet</option>
+                    <option value="sqli">SQL Injection Seulement</option>
+                    <option value="xss">XSS Seulement</option>
+                    <option value="passive">Reconnaissance Passive</option>
+                    <option value="sensitive">Données Sensibles</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="max_depth">
+                        <i class="fas fa-sitemap"></i>
+                        Profondeur Maximum
+                    </label>
+                    <input type="number" id="max_depth" name="max_depth" 
+                           min="1" max="5" value="2" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="max_threads">
+                        <i class="fas fa-bolt"></i>
+                        Threads Maximum
+                    </label>
+                    <input type="number" id="max_threads" name="max_threads" 
+                           min="1" max="20" value="10" class="form-control">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-large">
+                    <i class="fas fa-play"></i>
+                    Démarrer le Scan
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                    <i class="fas fa-redo"></i>
+                    Réinitialiser
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Section de progression -->
+    <div id="progressSection" class="progress-section" style="display: none;">
+        <h3>Scan en Cours</h3>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="progressText">0%</span>
+            </div>
+        </div>
+        <div id="scanDetails" class="scan-details"></div>
+    </div>
+
+    <!-- Résultats du scan -->
+    <div id="resultsSection" class="results-section" style="display: none;">
+        <h3>Résultats du Scan</h3>
+        <div id="resultsContent" class="results-content"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+<script>
+    let currentScanId = null;
+    let progressInterval = null;
+
+    document.getElementById('scanForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        startScan();
+    });
+
+    function startScan() {
+        const formData = new FormData(document.getElementById('scanForm'));
+        const data = {
+            target: formData.get('target'),
+            scan_type: formData.get('scan_type'),
+            max_depth: parseInt(formData.get('max_depth')),
+            max_threads: parseInt(formData.get('max_threads'))
+        };
+
+        // Afficher la section de progression
+        document.getElementById('progressSection').style.display = 'block';
+        document.getElementById('resultsSection').style.display = 'none';
+
+        fetch('/api/scan', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(result => {
+            if (result.error) {
+                alert('Erreur: ' + result.error);
+                return;
+            }
+
+            currentScanId = result.scan_id;
+            startProgressTracking();
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Erreur lors du démarrage du scan');
+        });
+    }
+
+    function startProgressTracking() {
+        progressInterval = setInterval(() => {
+            fetch(`/api/scan/${currentScanId}/status`)
+                .then(response => response.json())
+                .then(status => {
+                    updateProgress(status);
+                    
+                    if (status.status === 'completed' || status.status === 'error') {
+                        clearInterval(progressInterval);
+                        if (status.status === 'completed') {
+                            showResults(status);
+                        } else {
+                            alert('Scan échoué: ' + status.error_message);
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error checking status:', error);
+                });
+        }, 2000);
+    }
+
+    function updateProgress(status) {
+        const progress = status.progress || 0;
+        document.getElementById('progressBar').style.width = progress + '%';
+        document.getElementById('progressText').textContent = progress + '%';
+        
+        document.getElementById('scanDetails').innerHTML = `
+            <p><strong>Cible:</strong> ${status.target}</p>
+            <p><strong>Type:</strong> ${status.scan_type}</p>
+            <p><strong>Statut:</strong> ${status.status}</p>
+        `;
+    }
+
+    function showResults(status) {
+        fetch(`/api/scan/${currentScanId}/report`)
+            .then(response => response.json())
+            .then(report => {
+                displayResults(report);
+            })
+            .catch(error => {
+                console.error('Error loading report:', error);
+            });
+    }
+
+    function displayResults(report) {
+        const summary = report.summary || {};
+        const vulnerabilities = report.vulnerabilities || {};
+        
+        let resultsHTML = `
+            <div class="results-summary">
+                <h4>Résumé du Scan</h4>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span class="summary-label">Niveau de Risque:</span>
+                        <span class="risk-level ${summary.risk_level?.toLowerCase()}">${summary.risk_level || 'N/A'}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">URLs Découvertes:</span>
+                        <span>${summary.urls_discovered || 0}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Vulnérabilités Total:</span>
+                        <span>${summary.total_vulnerabilities || 0}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // Ajouter les vulnérabilités par catégorie
+        for (const [severity, vulns] of Object.entries(vulnerabilities)) {
+            if (vulns.length > 0) {
+                resultsHTML += `
+                    <div class="vulnerability-category ${severity}">
+                        <h5>${severity.toUpperCase()} (${vulns.length})</h5>
+                        <div class="vuln-list">
+                `;
+                
+                vulns.forEach(vuln => {
+                    resultsHTML += `
+                        <div class="vuln-item">
+                            <div class="vuln-header">
+                                <span class="vuln-type">${vuln.type}</span>
+                                <span class="vuln-severity ${vuln.severity}">${vuln.severity}</span>
+                            </div>
+                            <div class="vuln-details">
+                                <p><strong>URL:</strong> ${vuln.url}</p>
+                                <p><strong>Description:</strong> ${vuln.description}</p>
+                                ${vuln.parameter ? `<p><strong>Paramètre:</strong> ${vuln.parameter}</p>` : ''}
+                                <p><strong>Evidence:</strong> ${vuln.evidence}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                resultsHTML += `</div></div>`;
+            }
+        }
+
+        document.getElementById('resultsContent').innerHTML = resultsHTML;
+        document.getElementById('resultsSection').style.display = 'block';
+    }
+
+    function resetForm() {
+        document.getElementById('scanForm').reset();
+        document.getElementById('progressSection').style.display = 'none';
+        document.getElementById('resultsSection').style.display = 'none';
+        if (progressInterval) {
+            clearInterval(progressInterval);
+        }
+    }
+</script>
+{% endblock %}

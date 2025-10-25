@@ -1,0 +1,136 @@
+{
+  "target": "http://testphp.vulnweb.com ",
+  "scan_config": {
+    "max_depth": 2,
+    "max_threads": 10,
+    "aggressive_mode": true,
+    "timeout": 15
+  },
+  "scan_date": "2025-10-25T23:16:09.198772Z",
+  "passive_recon": {
+    "tls_info": {
+      "error": "[Errno 11001] getaddrinfo failed"
+    },
+    "common_paths": [
+      {
+        "path": "http://testphp.vulnweb.com /.env",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /.htpasswd",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /.git/HEAD",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /.git/config",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /config.php.bak",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /wp-config.php.bak",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /backup.zip",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /backup.tar.gz",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /db.sql",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /dump.sql",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /readme.html",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /server-status",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /robots.txt",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /sitemap.xml",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /admin/",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /phpinfo.php",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /test/",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /debug/",
+        "status": "Timeout/Error",
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com /.DS_Store",
+        "status": "Timeout/Error",
+        "exists": false
+      }
+    ]
+  },
+  "discovered_urls": [],
+  "vulnerabilities": {
+    "critical": [],
+    "high": [],
+    "medium": [],
+    "low": [],
+    "info": []
+  },
+  "security_headers": {},
+  "summary": {
+    "target": "http://testphp.vulnweb.com ",
+    "scan_date": "2025-10-25T23:16:11.185757Z",
+    "urls_discovered": 0,
+    "urls_tested": 1,
+    "vulnerability_counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0
+    },
+    "total_vulnerabilities": 0,
+    "risk_level": "INFO"
+  }
+}

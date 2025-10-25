@@ -1,0 +1,91 @@
+{
+  "target": "https://booking-container.com",
+  "scan_date": "2025-10-25T22:06:08.109886",
+  "summary": {
+    "target": "https://booking-container.com",
+    "scan_date": "2025-10-25T22:06:08.109911",
+    "risk_level": "MEDIUM",
+    "urls_discovered": 15,
+    "urls_tested": 10,
+    "total_vulnerabilities": 3
+  },
+  "vulnerabilities": {
+    "high": [
+      {
+        "type": "sql_injection",
+        "severity": "high",
+        "url": "https://booking-container.com/login.php",
+        "parameter": "username",
+        "payload": "' OR 1=1--",
+        "description": "Potential SQL Injection vulnerability",
+        "evidence": "Database error detected in response",
+        "recommendation": "Implement parameterized queries"
+      }
+    ],
+    "medium": [
+      {
+        "type": "xss",
+        "severity": "medium",
+        "url": "https://booking-container.com/search.php",
+        "parameter": "query",
+        "payload": "<script>alert(\"XSS\")</script>",
+        "description": "Potential Cross-Site Scripting vulnerability",
+        "evidence": "Payload reflected in response without encoding",
+        "recommendation": "Implement output encoding"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "https://booking-container.com",
+        "description": "Missing security header: Content-Security-Policy",
+        "evidence": "Header Content-Security-Policy not found in response",
+        "recommendation": "Implement Content-Security-Policy header"
+      }
+    ]
+  },
+  "passive_recon": {
+    "robots_txt": {
+      "content": "User-agent: *\nDisallow: /admin/\nDisallow: /config/",
+      "disallowed_paths": [
+        "/admin/",
+        "/config/"
+      ]
+    },
+    "tls_info": {
+      "not_after": "Dec 31 23:59:59 2024 GMT",
+      "expires_soon": false
+    },
+    "common_paths": [
+      {
+        "path": "https://booking-container.com/.env",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "https://booking-container.com/config.php.bak",
+        "status": 200,
+        "exists": true
+      }
+    ]
+  },
+  "discovered_urls": [
+    {
+      "url": "https://booking-container.com/",
+      "status_code": 200,
+      "content_type": "text/html",
+      "size": 15234
+    },
+    {
+      "url": "https://booking-container.com/login.php",
+      "status_code": 200,
+      "content_type": "text/html",
+      "size": 8732
+    },
+    {
+      "url": "https://booking-container.com/search.php",
+      "status_code": 200,
+      "content_type": "text/html",
+      "size": 6543
+    }
+  ]
+}
