@@ -12,7 +12,7 @@ import urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 app = Flask(__name__)
-app.secret_key = 'security-scanner-secret-key-2024'
+app.secret_key = 'security-scanner-secret-key-2025'
 app.config['UPLOAD_FOLDER'] = 'reports'
 
 # Créer le dossier des rapports s'il n'existe pas
@@ -193,34 +193,100 @@ def run_scan(scan_id, target, scan_type, max_depth, max_threads):
             aggressive=aggressive
         )
         
-        active_scans[scan_id]['progress'] = 10
-        active_scans[scan_id]['current_phase'] = 'Running passive reconnaissance...'
+        # Phase 1: Passive reconnaissance (only for full, passive, and sensitive scans)
+        if scan_type in ['full', 'passive', 'sensitive']:
+            active_scans[scan_id]['progress'] = 10
+            active_scans[scan_id]['current_phase'] = 'Running passive reconnaissance...'
+            scanner.passive_checks()
         
-        # Phase 1: Passive reconnaissance
-        scanner.passive_checks()
-        active_scans[scan_id]['progress'] = 25
-        active_scans[scan_id]['current_phase'] = 'Probing common paths...'
+        # Phase 2: Common paths probing (only for full, passive, and sensitive scans)
+        if scan_type in ['full', 'passive', 'sensitive']:
+            active_scans[scan_id]['progress'] = 20 if scan_type in ['passive', 'sensitive'] else 25
+            active_scans[scan_id]['current_phase'] = 'Probing common paths...'
+            scanner.probe_common_paths()
         
-        # Phase 2: Common paths probing
-        scanner.probe_common_paths()
-        active_scans[scan_id]['progress'] = 35
-        active_scans[scan_id]['current_phase'] = 'Crawling website...'
+        # Phase 3: Crawling (run for all except passive)
+        if scan_type != 'passive':
+            if scan_type in ['sqli', 'xss']:
+                active_scans[scan_id]['progress'] = 10  # Start from 10% for sqli/xss
+                active_scans[scan_id]['current_phase'] = 'Crawling website...'
+            else:
+                active_scans[scan_id]['progress'] = 35
+                active_scans[scan_id]['current_phase'] = 'Crawling website...'
+            scanner.crawl(scanner.root)
+            # After crawling, update progress
+            if scan_type in ['sqli', 'xss']:
+                active_scans[scan_id]['progress'] = 35  # Update to 35% after crawling
+        else:
+            # For passive scans, just visit the root URL
+            scanner.visited.add(scanner.root)
+            scanner.report['discovered_urls'].append({
+                'url': scanner.root,
+                'status_code': 200,
+                'content_type': 'text/html',
+                'size': 0
+            })
         
-        # Phase 3: Crawling
-        scanner.crawl(scanner.root)
-        active_scans[scan_id]['progress'] = 50
-        active_scans[scan_id]['current_phase'] = 'Testing URLs for vulnerabilities...'
-        
-        # Phase 4: Active scanning
-        urls_to_scan = list(scanner.visited)
+        # Phase 4: Active scanning (run based on scan type)
+        urls_to_scan = list(scanner.visited) if scan_type != 'passive' else [scanner.root]
         if scanner.root not in urls_to_scan:
             urls_to_scan.insert(0, scanner.root)
         
         # Scan URLs with progress updates
         total_urls = len(urls_to_scan)
+        # Set initial progress based on what was skipped
+        if scan_type in ['sqli', 'xss']:
+            active_scans[scan_id]['progress'] = 35  # Started from crawling
+        else:
+            active_scans[scan_id]['progress'] = 50
+        
+        # Set phase message based on scan type
+        phase_messages = {
+            'full': 'Testing URLs for vulnerabilities...',
+            'passive': 'Analyzing passive data...',
+            'sqli': 'Testing for SQL injection vulnerabilities...',
+            'xss': 'Testing for XSS vulnerabilities...',
+            'sensitive': 'Scanning for sensitive information...'
+        }
+        active_scans[scan_id]['current_phase'] = phase_messages.get(scan_type, 'Testing URLs...')
+        
+        # Scan each URL based on scan_type
         for i, url in enumerate(urls_to_scan):
-            scanner.scan_single_url(url)
-            progress = 50 + int((i + 1) / total_urls * 30)  # 50-80%
+            try:
+                response = scanner.session.get(url, timeout=scanner.timeout, verify=False)
+                if response:
+                    # Check security headers (for full, passive, and sensitive scans only)
+                    if scan_type in ['full', 'passive', 'sensitive']:
+                        scanner.analyze_headers(url, response.headers)
+                    
+                    # Check sensitive information (for sensitive and full scans)
+                    if scan_type in ['sensitive', 'full']:
+                        scanner.check_sensitive_info(url, response.text)
+                    
+                    # Run SQL injection tests (for sqli and full scans)
+                    if scan_type in ['sqli', 'full']:
+                        scanner.check_sql_injection(url)
+                    
+                    # Run XSS tests (for xss and full scans)
+                    if scan_type in ['xss', 'full']:
+                        scanner.check_xss(url)
+                    
+                    import time
+                    time.sleep(0.1)  # Rate limiting
+            except Exception:
+                pass
+            
+            # Update progress based on scan type and starting point
+            if scan_type in ['sqli', 'xss']:
+                # Started at 35%, go to 85%
+                progress = 35 + int((i + 1) / total_urls * 50)
+            elif scan_type == 'passive':
+                # Started at 20%, go to 80%
+                progress = 20 + int((i + 1) / total_urls * 60)
+            else:
+                # Started at 50%, go to 80%
+                progress = 50 + int((i + 1) / total_urls * 30)
+            
             active_scans[scan_id]['progress'] = progress
             active_scans[scan_id]['current_phase'] = f'Testing URL {i+1}/{total_urls}: {url[:50]}...'
         
@@ -231,6 +297,11 @@ def run_scan(scan_id, target, scan_type, max_depth, max_threads):
         
         # Get the final report
         report = scanner.report
+        
+        # Add scan type to report
+        report['scan_config']['scan_type'] = scan_type
+        if 'summary' in report and report['summary']:
+            report['summary']['scan_type'] = scan_type
         
         # Sauvegarder le rapport
         filename = f"scan_{scan_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"

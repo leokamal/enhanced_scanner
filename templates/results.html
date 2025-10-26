@@ -227,11 +227,61 @@
 
 {% block scripts %}
 <script>
+    // ==================== Constants ====================
+    const SCAN_TYPE_NAMES = {
+        'full': 'Scan Complet',
+        'passive': 'Reconnaissance Passive',
+        'sqli': 'SQL Injection',
+        'xss': 'XSS (Cross-Site Scripting)',
+        'sensitive': 'Données Sensibles'
+    };
+
+    const SEVERITY_ICONS = {
+        critical: 'fire',
+        high: 'exclamation-triangle',
+        medium: 'exclamation-circle',
+        low: 'info-circle',
+        info: 'info'
+    };
+
+    // ==================== State ====================
     let currentScanId = null;
     let scanReport = null;
 
+    // ==================== DOM Elements ====================
+    const elements = {
+        loadingSection: null,
+        errorSection: null,
+        errorMessage: null,
+        resultsContent: null,
+        targetUrl: null,
+        scanDate: null,
+        riskLevel: null,
+        urlsDiscovered: null,
+        totalVulnerabilities: null,
+        allVulns: null,
+        criticalVulns: null,
+        highVulns: null,
+        mediumVulns: null,
+        lowVulns: null,
+        criticalCount: null,
+        highCount: null,
+        mediumCount: null,
+        lowCount: null,
+        infoCount: null,
+        allCount: null,
+        criticalTabCount: null,
+        highTabCount: null,
+        mediumTabCount: null,
+        lowTabCount: null,
+        reconDetails: null,
+        urlsList: null,
+        urlsCount: null
+    };
+
+    // ==================== Initialization ====================
     document.addEventListener('DOMContentLoaded', function() {
-        // Récupérer l'ID du scan depuis l'URL
+        initializeElements();
         const urlParams = new URLSearchParams(window.location.search);
         currentScanId = urlParams.get('scan_id');
         
@@ -241,10 +291,40 @@
             showError('Aucun scan spécifié');
         }
 
-        // Configuration des tabs
         setupTabs();
     });
 
+    function initializeElements() {
+        elements.loadingSection = document.getElementById('loadingSection');
+        elements.errorSection = document.getElementById('errorSection');
+        elements.errorMessage = document.getElementById('errorMessage');
+        elements.resultsContent = document.getElementById('resultsContent');
+        elements.targetUrl = document.getElementById('targetUrl');
+        elements.scanDate = document.getElementById('scanDate');
+        elements.riskLevel = document.getElementById('riskLevel');
+        elements.urlsDiscovered = document.getElementById('urlsDiscovered');
+        elements.totalVulnerabilities = document.getElementById('totalVulnerabilities');
+        elements.allVulns = document.getElementById('allVulns');
+        elements.criticalVulns = document.getElementById('criticalVulns');
+        elements.highVulns = document.getElementById('highVulns');
+        elements.mediumVulns = document.getElementById('mediumVulns');
+        elements.lowVulns = document.getElementById('lowVulns');
+        elements.criticalCount = document.getElementById('criticalCount');
+        elements.highCount = document.getElementById('highCount');
+        elements.mediumCount = document.getElementById('mediumCount');
+        elements.lowCount = document.getElementById('lowCount');
+        elements.infoCount = document.getElementById('infoCount');
+        elements.allCount = document.getElementById('allCount');
+        elements.criticalTabCount = document.getElementById('criticalTabCount');
+        elements.highTabCount = document.getElementById('highTabCount');
+        elements.mediumTabCount = document.getElementById('mediumTabCount');
+        elements.lowTabCount = document.getElementById('lowTabCount');
+        elements.reconDetails = document.getElementById('reconDetails');
+        elements.urlsList = document.getElementById('urlsList');
+        elements.urlsCount = document.getElementById('urlsCount');
+    }
+
+    // ==================== Data Loading ====================
     function loadScanResults(scanId) {
         fetch(`/api/scan/${scanId}/report`)
             .then(response => {
@@ -259,43 +339,33 @@
             })
             .catch(error => {
                 console.error('Error loading report:', error);
-                showError('Erreur lors du chargement du rapport: ' + error.message);
+                showError(`Erreur lors du chargement du rapport: ${error.message}`);
             });
     }
 
     function displayResults(report) {
-        // Cacher le chargement, afficher le contenu
-        document.getElementById('loadingSection').style.display = 'none';
-        document.getElementById('resultsContent').style.display = 'block';
+        elements.loadingSection.style.display = 'none';
+        elements.resultsContent.style.display = 'block';
 
-        // Mettre à jour le résumé
         updateSummary(report);
-        
-        // Mettre à jour les statistiques
         updateStatistics(report);
-        
-        // Afficher les vulnérabilités
         displayVulnerabilities(report.vulnerabilities);
-        
-        // Afficher les détails de reconnaissance
         displayReconDetails(report.passive_recon);
-        
-        // Afficher les URLs découvertes
         displayDiscoveredUrls(report.discovered_urls);
     }
 
+    // ==================== Update Functions ====================
     function updateSummary(report) {
         const summary = report.summary || {};
         
-        document.getElementById('targetUrl').textContent = summary.target || 'N/A';
-        document.getElementById('scanDate').textContent = formatDate(summary.scan_date);
+        elements.targetUrl.textContent = summary.target || 'N/A';
+        elements.scanDate.textContent = formatDate(summary.scan_date);
         
-        const riskLevelElement = document.getElementById('riskLevel');
-        riskLevelElement.textContent = summary.risk_level || 'N/A';
-        riskLevelElement.className = `summary-value risk-level ${(summary.risk_level || '').toLowerCase()}`;
+        elements.riskLevel.textContent = summary.risk_level || 'N/A';
+        elements.riskLevel.className = `summary-value risk-level ${(summary.risk_level || '').toLowerCase()}`;
         
-        document.getElementById('urlsDiscovered').textContent = summary.urls_discovered || 0;
-        document.getElementById('totalVulnerabilities').textContent = summary.total_vulnerabilities || 0;
+        elements.urlsDiscovered.textContent = summary.urls_discovered || 0;
+        elements.totalVulnerabilities.textContent = summary.total_vulnerabilities || 0;
     }
 
     function updateStatistics(report) {
@@ -309,51 +379,57 @@
             info: vulnerabilities.info?.length || 0
         };
 
-        // Mettre à jour les compteurs
-        document.getElementById('criticalCount').textContent = counts.critical;
-        document.getElementById('highCount').textContent = counts.high;
-        document.getElementById('mediumCount').textContent = counts.medium;
-        document.getElementById('lowCount').textContent = counts.low;
-        document.getElementById('infoCount').textContent = counts.info;
+        // Update counters
+        elements.criticalCount.textContent = counts.critical;
+        elements.highCount.textContent = counts.high;
+        elements.mediumCount.textContent = counts.medium;
+        elements.lowCount.textContent = counts.low;
+        elements.infoCount.textContent = counts.info;
 
-        // Mettre à jour les tabs
-        document.getElementById('allCount').textContent = Object.values(counts).reduce((a, b) => a + b, 0);
-        document.getElementById('criticalTabCount').textContent = counts.critical;
-        document.getElementById('highTabCount').textContent = counts.high;
-        document.getElementById('mediumTabCount').textContent = counts.medium;
-        document.getElementById('lowTabCount').textContent = counts.low;
+        // Update tabs
+        elements.allCount.textContent = Object.values(counts).reduce((a, b) => a + b, 0);
+        elements.criticalTabCount.textContent = counts.critical;
+        elements.highTabCount.textContent = counts.high;
+        elements.mediumTabCount.textContent = counts.medium;
+        elements.lowTabCount.textContent = counts.low;
     }
 
+    // ==================== Display Functions ====================
     function displayVulnerabilities(vulnerabilities) {
-        const allVulnsContainer = document.getElementById('allVulns');
-        const criticalVulnsContainer = document.getElementById('criticalVulns');
-        const highVulnsContainer = document.getElementById('highVulns');
-        const mediumVulnsContainer = document.getElementById('mediumVulns');
-        const lowVulnsContainer = document.getElementById('lowVulns');
+        const containers = [
+            elements.allVulns,
+            elements.criticalVulns,
+            elements.highVulns,
+            elements.mediumVulns,
+            elements.lowVulns
+        ];
 
-        // Vider les conteneurs
-        [allVulnsContainer, criticalVulnsContainer, highVulnsContainer, mediumVulnsContainer, lowVulnsContainer]
-            .forEach(container => container.innerHTML = '');
+        // Clear containers
+        containers.forEach(container => {
+            if (container) container.innerHTML = '';
+        });
 
-        // Afficher toutes les vulnérabilités par catégorie
+        // Display vulnerabilities by category
         for (const [severity, vulns] of Object.entries(vulnerabilities)) {
             if (vulns && vulns.length > 0) {
                 const vulnsHTML = generateVulnerabilitiesHTML(vulns, severity);
                 
-                // Ajouter à "Toutes les vulnérabilités"
-                allVulnsContainer.innerHTML += vulnsHTML;
+                // Add to "All vulnerabilities"
+                if (elements.allVulns) {
+                    elements.allVulns.innerHTML += vulnsHTML;
+                }
                 
-                // Ajouter à la catégorie spécifique
-                const severityContainer = document.getElementById(severity + 'Vulns');
+                // Add to specific category
+                const severityContainer = elements[severity + 'Vulns'];
                 if (severityContainer) {
                     severityContainer.innerHTML += vulnsHTML;
                 }
             }
         }
 
-        // Afficher un message si aucune vulnérabilité
-        if (allVulnsContainer.innerHTML === '') {
-            allVulnsContainer.innerHTML = `
+        // Show message if no vulnerabilities
+        if (elements.allVulns && elements.allVulns.innerHTML === '') {
+            elements.allVulns.innerHTML = `
                 <div class="no-vulnerabilities">
                     <i class="fas fa-check-circle"></i>
                     <h3>Aucune vulnérabilité trouvée</h3>
@@ -364,51 +440,55 @@
     }
 
     function generateVulnerabilitiesHTML(vulns, severity) {
+        const icon = SEVERITY_ICONS[severity] || 'question-circle';
         let html = `
             <div class="vulnerability-category ${severity}">
                 <div class="category-header">
                     <h4>
-                        <i class="fas fa-${getSeverityIcon(severity)}"></i>
-                        ${severity.toUpperCase()} (${vulns.length})
+                        <i class="fas fa-${icon}"></i>
+                        ${escapeHtml(severity.toUpperCase())} (${vulns.length})
                     </h4>
                 </div>
                 <div class="vuln-list">
         `;
 
         vulns.forEach((vuln, index) => {
-            html += generateVulnerabilityHTML(vuln, index);
+            html += generateVulnerabilityHTML(vuln, index, severity);
         });
 
         html += `</div></div>`;
         return html;
     }
 
-    function generateVulnerabilityHTML(vuln, index) {
+    function generateVulnerabilityHTML(vuln, index, severity) {
+        const safeIndex = escapeHtml(index.toString());
+        const safeSeverity = escapeHtml(severity || vuln.severity);
+        
         return `
-            <div class="vuln-item" onclick="showVulnerabilityDetail('${index}', '${vuln.severity}')">
+            <div class="vuln-item" onclick="showVulnerabilityDetail('${safeIndex}', '${safeSeverity}')">
                 <div class="vuln-header">
                     <div class="vuln-title">
-                        <span class="vuln-type">${vuln.type}</span>
-                        ${vuln.parameter ? `<span class="vuln-parameter">@${vuln.parameter}</span>` : ''}
+                        <span class="vuln-type">${escapeHtml(vuln.type)}</span>
+                        ${vuln.parameter ? `<span class="vuln-parameter">@${escapeHtml(vuln.parameter)}</span>` : ''}
                     </div>
                     <div class="vuln-meta">
-                        <span class="vuln-severity ${vuln.severity}">${vuln.severity}</span>
+                        <span class="vuln-severity ${escapeHtml(vuln.severity)}">${escapeHtml(vuln.severity)}</span>
                         <i class="fas fa-chevron-right"></i>
                     </div>
                 </div>
                 <div class="vuln-preview">
-                    <p class="vuln-description">${vuln.description}</p>
-                    <div class="vuln-url">${vuln.url}</div>
+                    <p class="vuln-description">${escapeHtml(vuln.description)}</p>
+                    <div class="vuln-url">${escapeHtml(vuln.url)}</div>
                 </div>
             </div>
         `;
     }
 
     function displayReconDetails(reconData) {
-        const reconContainer = document.getElementById('reconDetails');
+        if (!elements.reconDetails) return;
         
         if (!reconData || Object.keys(reconData).length === 0) {
-            reconContainer.innerHTML = '<p>Aucune donnée de reconnaissance disponible.</p>';
+            elements.reconDetails.innerHTML = '<p>Aucune donnée de reconnaissance disponible.</p>';
             return;
         }
 
@@ -463,20 +543,19 @@
             `;
         }
 
-        reconContainer.innerHTML = html || '<p>Aucune donnée de reconnaissance significative.</p>';
+        elements.reconDetails.innerHTML = html || '<p>Aucune donnée de reconnaissance significative.</p>';
     }
 
     function displayDiscoveredUrls(urls) {
-        const urlsContainer = document.getElementById('urlsList');
-        const urlsCount = document.getElementById('urlsCount');
+        if (!elements.urlsList || !elements.urlsCount) return;
         
         if (!urls || urls.length === 0) {
-            urlsContainer.innerHTML = '<p>Aucune URL découverte.</p>';
-            urlsCount.textContent = '0 URLs';
+            elements.urlsList.innerHTML = '<p>Aucune URL découverte.</p>';
+            elements.urlsCount.textContent = '0 URLs';
             return;
         }
 
-        urlsCount.textContent = `${urls.length} URLs`;
+        elements.urlsCount.textContent = `${urls.length} URLs`;
 
         let html = '<div class="urls-table-container"><table class="table urls-table"><thead><tr><th>URL</th><th>Status</th><th>Type</th><th>Taille</th></tr></thead><tbody>';
         
@@ -494,18 +573,26 @@
         });
         
         html += '</tbody></table></div>';
-        urlsContainer.innerHTML = html;
+        elements.urlsList.innerHTML = html;
     }
 
+    // ==================== Modal Functions ====================
     function showVulnerabilityDetail(index, severity) {
-        const vuln = scanReport.vulnerabilities[severity][index];
+        if (!scanReport || !scanReport.vulnerabilities || !scanReport.vulnerabilities[severity]) {
+            console.error('Invalid vulnerability data');
+            return;
+        }
+
+        const vuln = scanReport.vulnerabilities[severity][parseInt(index)];
         if (!vuln) return;
 
         const modal = document.getElementById('vulnDetailModal');
         const modalBody = document.getElementById('modalBody');
         const modalTitle = document.getElementById('modalTitle');
 
-        modalTitle.textContent = `Détails: ${vuln.type}`;
+        if (!modal || !modalBody || !modalTitle) return;
+
+        modalTitle.textContent = `Détails: ${escapeHtml(vuln.type)}`;
         
         modalBody.innerHTML = `
             <div class="vuln-detail">
@@ -514,20 +601,20 @@
                     <div class="detail-grid">
                         <div class="detail-item">
                             <label>Type:</label>
-                            <span>${vuln.type}</span>
+                            <span>${escapeHtml(vuln.type)}</span>
                         </div>
                         <div class="detail-item">
                             <label>Sévérité:</label>
-                            <span class="severity-badge ${vuln.severity}">${vuln.severity}</span>
+                            <span class="severity-badge ${escapeHtml(vuln.severity)}">${escapeHtml(vuln.severity)}</span>
                         </div>
                         <div class="detail-item">
                             <label>URL:</label>
-                            <span><a href="${vuln.url}" target="_blank">${vuln.url}</a></span>
+                            <span><a href="${escapeHtml(vuln.url)}" target="_blank">${escapeHtml(vuln.url)}</a></span>
                         </div>
                         ${vuln.parameter ? `
                         <div class="detail-item">
                             <label>Paramètre:</label>
-                            <span>${vuln.parameter}</span>
+                            <span>${escapeHtml(vuln.parameter)}</span>
                         </div>
                         ` : ''}
                     </div>
@@ -535,7 +622,7 @@
 
                 <div class="detail-section">
                     <h4><i class="fas fa-file-alt"></i> Description</h4>
-                    <p>${vuln.description}</p>
+                    <p>${escapeHtml(vuln.description)}</p>
                 </div>
 
                 ${vuln.payload ? `
@@ -550,7 +637,7 @@
                 <div class="detail-section">
                     <h4><i class="fas fa-search"></i> Preuve</h4>
                     <div class="evidence-block">
-                        <p>${vuln.evidence}</p>
+                        <p>${escapeHtml(vuln.evidence)}</p>
                     </div>
                 </div>
 
@@ -558,7 +645,7 @@
                 <div class="detail-section">
                     <h4><i class="fas fa-wrench"></i> Recommandation</h4>
                     <div class="recommendation-block">
-                        <p>${vuln.recommendation}</p>
+                        <p>${escapeHtml(vuln.recommendation)}</p>
                     </div>
                 </div>
                 ` : ''}
@@ -579,9 +666,11 @@
         modal.style.display = 'block';
     }
 
-    function closeModal() {
-        document.getElementById('vulnDetailModal').style.display = 'none';
-    }
+    // ==================== Global Functions ====================
+    window.closeModal = function() {
+        const modal = document.getElementById('vulnDetailModal');
+        if (modal) modal.style.display = 'none';
+    };
 
     function setupTabs() {
         const tabs = document.querySelectorAll('.tab');
@@ -591,11 +680,11 @@
             tab.addEventListener('click', () => {
                 const severity = tab.getAttribute('data-severity');
                 
-                // Mettre à jour les tabs actifs
+                // Update active tabs
                 tabs.forEach(t => t.classList.remove('active'));
                 tab.classList.add('active');
                 
-                // Afficher le contenu correspondant
+                // Display corresponding content
                 tabContents.forEach(content => {
                     content.classList.remove('active');
                     if (content.id === severity + 'Vulns' || (severity === 'all' && content.id === 'allVulns')) {
@@ -606,34 +695,35 @@
         });
     }
 
-    function downloadReport() {
+    window.downloadReport = function() {
         if (currentScanId) {
             window.open(`/api/scan/${currentScanId}/download`, '_blank');
         } else {
             showError('Impossible de télécharger le rapport');
         }
-    }
+    };
 
-    function goBack() {
+    window.goBack = function() {
         window.history.back();
-    }
+    };
 
     function showError(message) {
-        document.getElementById('loadingSection').style.display = 'none';
-        document.getElementById('errorSection').style.display = 'block';
-        document.getElementById('errorMessage').textContent = message;
+        if (elements.loadingSection) elements.loadingSection.style.display = 'none';
+        if (elements.errorSection) elements.errorSection.style.display = 'block';
+        if (elements.errorMessage) elements.errorMessage.textContent = message;
     }
 
-    // Fonctions utilitaires
-    function getSeverityIcon(severity) {
-        const icons = {
-            critical: 'fire',
-            high: 'exclamation-triangle',
-            medium: 'exclamation-circle',
-            low: 'info-circle',
-            info: 'info'
+    // ==================== Utility Functions ====================
+    function escapeHtml(unsafe) {
+        if (!unsafe) return '';
+        const map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
         };
-        return icons[severity] || 'question-circle';
+        return unsafe.toString().replace(/[&<>"']/g, m => map[m]);
     }
 
     function formatFileSize(bytes) {

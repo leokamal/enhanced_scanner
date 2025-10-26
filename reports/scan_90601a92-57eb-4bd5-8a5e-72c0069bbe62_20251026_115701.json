@@ -1,0 +1,127 @@
+{
+  "target": "http://testphp.vulnweb.com",
+  "scan_config": {
+    "max_depth": 2,
+    "max_threads": 10,
+    "aggressive_mode": true,
+    "timeout": 15,
+    "scan_type": "xss"
+  },
+  "scan_date": "2025-10-26T10:56:47.750329Z",
+  "passive_recon": {},
+  "discovered_urls": [
+    {
+      "url": "http://testphp.vulnweb.com",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 4958
+    },
+    {
+      "url": "http://testphp.vulnweb.com/index.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 4958
+    },
+    {
+      "url": "http://testphp.vulnweb.com/categories.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 6115
+    },
+    {
+      "url": "http://testphp.vulnweb.com/artists.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 5328
+    },
+    {
+      "url": "http://testphp.vulnweb.com/disclaimer.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 5524
+    },
+    {
+      "url": "http://testphp.vulnweb.com/cart.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 4903
+    },
+    {
+      "url": "http://testphp.vulnweb.com/guestbook.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 5391
+    },
+    {
+      "url": "http://testphp.vulnweb.com/AJAX/index.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 4236
+    },
+    {
+      "url": "http://testphp.vulnweb.com/login.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 5523
+    },
+    {
+      "url": "http://testphp.vulnweb.com/userinfo.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 5523
+    },
+    {
+      "url": "http://testphp.vulnweb.com/Mod_Rewrite_Shop/",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 975
+    },
+    {
+      "url": "http://testphp.vulnweb.com/hpp/",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 203
+    }
+  ],
+  "vulnerabilities": {
+    "critical": [],
+    "high": [],
+    "medium": [
+      {
+        "type": "form_issue",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/userinfo.php",
+        "description": "Password field detected in form",
+        "evidence": "Form contains password input field",
+        "recommendation": "Ensure password transmission uses HTTPS and proper security headers"
+      },
+      {
+        "type": "form_issue",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/userinfo.php",
+        "description": "Password field detected in form",
+        "evidence": "Form contains password input field",
+        "recommendation": "Ensure password transmission uses HTTPS and proper security headers"
+      }
+    ],
+    "low": [],
+    "info": []
+  },
+  "security_headers": {},
+  "summary": {
+    "target": "http://testphp.vulnweb.com",
+    "scan_date": "2025-10-26T10:57:01.612938Z",
+    "urls_discovered": 12,
+    "urls_tested": 13,
+    "vulnerability_counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 2,
+      "low": 0,
+      "info": 0
+    },
+    "total_vulnerabilities": 2,
+    "risk_level": "LOW",
+    "scan_type": "xss"
+  }
+}

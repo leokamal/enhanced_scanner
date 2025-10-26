@@ -1,0 +1,1221 @@
+{
+  "target": "http://testphp.vulnweb.com",
+  "scan_config": {
+    "max_depth": 2,
+    "max_threads": 10,
+    "aggressive_mode": true,
+    "timeout": 15,
+    "scan_type": "full"
+  },
+  "scan_date": "2025-10-26T10:53:40.684086Z",
+  "passive_recon": {
+    "tls_info": {
+      "error": "timed out"
+    },
+    "common_paths": [
+      {
+        "path": "http://testphp.vulnweb.com/.env",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/.htpasswd",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/.git/HEAD",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/.git/config",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/config.php.bak",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/wp-config.php.bak",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/backup.zip",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/backup.tar.gz",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/db.sql",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/dump.sql",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/readme.html",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/server-status",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/robots.txt",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/sitemap.xml",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/admin/",
+        "status": 200,
+        "exists": true
+      },
+      {
+        "path": "http://testphp.vulnweb.com/phpinfo.php",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/test/",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/debug/",
+        "status": 404,
+        "exists": false
+      },
+      {
+        "path": "http://testphp.vulnweb.com/.DS_Store",
+        "status": 404,
+        "exists": false
+      }
+    ]
+  },
+  "discovered_urls": [
+    {
+      "url": "http://testphp.vulnweb.com",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 4958
+    },
+    {
+      "url": "http://testphp.vulnweb.com/index.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 4958
+    },
+    {
+      "url": "http://testphp.vulnweb.com/categories.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 6115
+    },
+    {
+      "url": "http://testphp.vulnweb.com/artists.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 5328
+    },
+    {
+      "url": "http://testphp.vulnweb.com/disclaimer.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 5524
+    },
+    {
+      "url": "http://testphp.vulnweb.com/cart.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 4903
+    },
+    {
+      "url": "http://testphp.vulnweb.com/guestbook.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 5391
+    },
+    {
+      "url": "http://testphp.vulnweb.com/AJAX/index.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 4236
+    },
+    {
+      "url": "http://testphp.vulnweb.com/login.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 5523
+    },
+    {
+      "url": "http://testphp.vulnweb.com/userinfo.php",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 5523
+    },
+    {
+      "url": "http://testphp.vulnweb.com/Mod_Rewrite_Shop/",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 975
+    },
+    {
+      "url": "http://testphp.vulnweb.com/hpp/",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "size": 203
+    }
+  ],
+  "vulnerabilities": {
+    "critical": [],
+    "high": [
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/index.php",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/index.php",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/artists.php",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/artists.php",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/guestbook.php",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/guestbook.php",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/cart.php",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/cart.php",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/userinfo.php",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/userinfo.php",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/login.php",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/login.php",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/Mod_Rewrite_Shop",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/Mod_Rewrite_Shop",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/AJAX/index.php",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/AJAX/index.php",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/hpp",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/hpp",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/categories.php",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/categories.php",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/disclaimer.php",
+        "description": "Missing security header: content-security-policy",
+        "evidence": "Header content-security-policy not found in response",
+        "recommendation": "Implement content-security-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "high",
+        "url": "http://testphp.vulnweb.com/disclaimer.php",
+        "description": "Missing security header: strict-transport-security",
+        "evidence": "Header strict-transport-security not found in response",
+        "recommendation": "Implement strict-transport-security security header"
+      }
+    ],
+    "medium": [
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "sensitive_data",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Potential email exposure",
+        "evidence": "Found 1 instances of email",
+        "examples": [
+          "wvs@acunetix.com"
+        ],
+        "recommendation": "Remove sensitive information from public content"
+      },
+      {
+        "type": "form_issue",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/userinfo.php",
+        "description": "Password field detected in form",
+        "evidence": "Form contains password input field",
+        "recommendation": "Ensure password transmission uses HTTPS and proper security headers"
+      },
+      {
+        "type": "form_issue",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/userinfo.php",
+        "description": "Password field detected in form",
+        "evidence": "Form contains password input field",
+        "recommendation": "Ensure password transmission uses HTTPS and proper security headers"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/index.php",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/index.php",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/index.php",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/index.php",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/index.php",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "sensitive_data",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/index.php",
+        "description": "Potential email exposure",
+        "evidence": "Found 1 instances of email",
+        "examples": [
+          "wvs@acunetix.com"
+        ],
+        "recommendation": "Remove sensitive information from public content"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "sensitive_data",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com",
+        "description": "Potential email exposure",
+        "evidence": "Found 1 instances of email",
+        "examples": [
+          "wvs@acunetix.com"
+        ],
+        "recommendation": "Remove sensitive information from public content"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/artists.php",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/artists.php",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/artists.php",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/artists.php",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/artists.php",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "sensitive_data",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/artists.php",
+        "description": "Potential email exposure",
+        "evidence": "Found 1 instances of email",
+        "examples": [
+          "wvs@acunetix.com"
+        ],
+        "recommendation": "Remove sensitive information from public content"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/guestbook.php",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/guestbook.php",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/guestbook.php",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/guestbook.php",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/guestbook.php",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "sensitive_data",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/guestbook.php",
+        "description": "Potential email exposure",
+        "evidence": "Found 1 instances of email",
+        "examples": [
+          "wvs@acunetix.com"
+        ],
+        "recommendation": "Remove sensitive information from public content"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/cart.php",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/cart.php",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/cart.php",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/cart.php",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/cart.php",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "sensitive_data",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/cart.php",
+        "description": "Potential email exposure",
+        "evidence": "Found 1 instances of email",
+        "examples": [
+          "wvs@acunetix.com"
+        ],
+        "recommendation": "Remove sensitive information from public content"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/userinfo.php",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/userinfo.php",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/userinfo.php",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/userinfo.php",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/userinfo.php",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "sensitive_data",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/userinfo.php",
+        "description": "Potential email exposure",
+        "evidence": "Found 1 instances of email",
+        "examples": [
+          "wvs@acunetix.com"
+        ],
+        "recommendation": "Remove sensitive information from public content"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/login.php",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/login.php",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/login.php",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/login.php",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/login.php",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "sensitive_data",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/login.php",
+        "description": "Potential email exposure",
+        "evidence": "Found 1 instances of email",
+        "examples": [
+          "wvs@acunetix.com"
+        ],
+        "recommendation": "Remove sensitive information from public content"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/Mod_Rewrite_Shop",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/Mod_Rewrite_Shop",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/Mod_Rewrite_Shop",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/Mod_Rewrite_Shop",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/Mod_Rewrite_Shop",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/AJAX/index.php",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/AJAX/index.php",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/AJAX/index.php",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/AJAX/index.php",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/AJAX/index.php",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/hpp",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/hpp",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/hpp",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/hpp",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/hpp",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/categories.php",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/categories.php",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/categories.php",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/categories.php",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/categories.php",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "sensitive_data",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/categories.php",
+        "description": "Potential email exposure",
+        "evidence": "Found 1 instances of email",
+        "examples": [
+          "wvs@acunetix.com"
+        ],
+        "recommendation": "Remove sensitive information from public content"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/disclaimer.php",
+        "description": "Missing security header: x-frame-options",
+        "evidence": "Header x-frame-options not found in response",
+        "recommendation": "Implement x-frame-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/disclaimer.php",
+        "description": "Missing security header: x-content-type-options",
+        "evidence": "Header x-content-type-options not found in response",
+        "recommendation": "Implement x-content-type-options security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/disclaimer.php",
+        "description": "Missing security header: referrer-policy",
+        "evidence": "Header referrer-policy not found in response",
+        "recommendation": "Implement referrer-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/disclaimer.php",
+        "description": "Missing security header: permissions-policy",
+        "evidence": "Header permissions-policy not found in response",
+        "recommendation": "Implement permissions-policy security header"
+      },
+      {
+        "type": "missing_header",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/disclaimer.php",
+        "description": "Missing security header: x-xss-protection",
+        "evidence": "Header x-xss-protection not found in response",
+        "recommendation": "Implement x-xss-protection security header"
+      },
+      {
+        "type": "sensitive_data",
+        "severity": "medium",
+        "url": "http://testphp.vulnweb.com/disclaimer.php",
+        "description": "Potential email exposure",
+        "evidence": "Found 1 instances of email",
+        "examples": [
+          "wvs@acunetix.com"
+        ],
+        "recommendation": "Remove sensitive information from public content"
+      }
+    ],
+    "low": [
+      {
+        "type": "exposed_file",
+        "severity": "low",
+        "url": "http://testphp.vulnweb.com/admin/",
+        "description": "Sensitive file/directory exposed: admin/",
+        "evidence": "HTTP Status: 200",
+        "recommendation": "Restrict access to admin/"
+      }
+    ],
+    "info": []
+  },
+  "security_headers": {
+    "http://testphp.vulnweb.com": {
+      "present": {},
+      "missing": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection"
+      ]
+    },
+    "http://testphp.vulnweb.com/index.php": {
+      "present": {},
+      "missing": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection"
+      ]
+    },
+    "http://testphp.vulnweb.com/artists.php": {
+      "present": {},
+      "missing": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection"
+      ]
+    },
+    "http://testphp.vulnweb.com/guestbook.php": {
+      "present": {},
+      "missing": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection"
+      ]
+    },
+    "http://testphp.vulnweb.com/cart.php": {
+      "present": {},
+      "missing": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection"
+      ]
+    },
+    "http://testphp.vulnweb.com/userinfo.php": {
+      "present": {},
+      "missing": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection"
+      ]
+    },
+    "http://testphp.vulnweb.com/login.php": {
+      "present": {},
+      "missing": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection"
+      ]
+    },
+    "http://testphp.vulnweb.com/Mod_Rewrite_Shop": {
+      "present": {},
+      "missing": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection"
+      ]
+    },
+    "http://testphp.vulnweb.com/AJAX/index.php": {
+      "present": {},
+      "missing": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection"
+      ]
+    },
+    "http://testphp.vulnweb.com/hpp": {
+      "present": {},
+      "missing": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection"
+      ]
+    },
+    "http://testphp.vulnweb.com/categories.php": {
+      "present": {},
+      "missing": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection"
+      ]
+    },
+    "http://testphp.vulnweb.com/disclaimer.php": {
+      "present": {},
+      "missing": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy",
+        "permissions-policy",
+        "x-xss-protection"
+      ]
+    }
+  },
+  "summary": {
+    "target": "http://testphp.vulnweb.com",
+    "scan_date": "2025-10-26T10:54:29.243293Z",
+    "urls_discovered": 12,
+    "urls_tested": 13,
+    "vulnerability_counts": {
+      "critical": 0,
+      "high": 26,
+      "medium": 77,
+      "low": 1,
+      "info": 0
+    },
+    "total_vulnerabilities": 104,
+    "risk_level": "HIGH",
+    "scan_type": "full"
+  }
+}

@@ -93,16 +93,57 @@
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
 <script>
+    // ==================== Constants ====================
+    const SCAN_TYPE_NAMES = {
+        'full': 'Scan Complet',
+        'passive': 'Reconnaissance Passive',
+        'sqli': 'SQL Injection',
+        'xss': 'XSS (Cross-Site Scripting)',
+        'sensitive': 'Données Sensibles'
+    };
+
+    const INTERVAL_TIME = 2000; // Progress check interval in ms
+
+    // ==================== State ====================
     let currentScanId = null;
     let progressInterval = null;
 
-    document.getElementById('scanForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        startScan();
+    // ==================== DOM Elements ====================
+    const elements = {
+        scanForm: null,
+        progressSection: null,
+        resultsSection: null,
+        progressBar: null,
+        progressText: null,
+        scanDetails: null,
+        resultsContent: null
+    };
+
+    // Initialize DOM elements when document loads
+    document.addEventListener('DOMContentLoaded', function() {
+        elements.scanForm = document.getElementById('scanForm');
+        elements.progressSection = document.getElementById('progressSection');
+        elements.resultsSection = document.getElementById('resultsSection');
+        elements.progressBar = document.getElementById('progressBar');
+        elements.progressText = document.getElementById('progressText');
+        elements.scanDetails = document.getElementById('scanDetails');
+        elements.resultsContent = document.getElementById('resultsContent');
+
+        // Event listeners
+        if (elements.scanForm) {
+            elements.scanForm.addEventListener('submit', handleFormSubmit);
+        }
     });
 
+    // ==================== Event Handlers ====================
+    function handleFormSubmit(e) {
+        e.preventDefault();
+        startScan();
+    }
+
+    // ==================== Scan Functions ====================
     function startScan() {
-        const formData = new FormData(document.getElementById('scanForm'));
+        const formData = new FormData(elements.scanForm);
         const data = {
             target: formData.get('target'),
             scan_type: formData.get('scan_type'),
@@ -110,63 +151,76 @@
             max_threads: parseInt(formData.get('max_threads'))
         };
 
-        // Afficher la section de progression
-        document.getElementById('progressSection').style.display = 'block';
-        document.getElementById('resultsSection').style.display = 'none';
+        showProgressSection();
 
         fetch('/api/scan', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
         })
         .then(response => response.json())
-        .then(result => {
-            if (result.error) {
-                alert('Erreur: ' + result.error);
-                return;
-            }
+        .then(handleScanStartResponse)
+        .catch(handleScanError);
+    }
 
-            currentScanId = result.scan_id;
-            startProgressTracking();
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('Erreur lors du démarrage du scan');
-        });
+    function handleScanStartResponse(result) {
+        if (result.error) {
+            alert(`Erreur: ${result.error}`);
+            hideProgressSection();
+            return;
+        }
+        currentScanId = result.scan_id;
+        startProgressTracking();
+    }
+
+    function handleScanError(error) {
+        console.error('Error:', error);
+        alert('Erreur lors du démarrage du scan');
+        hideProgressSection();
     }
 
     function startProgressTracking() {
+        if (progressInterval) {
+            clearInterval(progressInterval);
+        }
+
         progressInterval = setInterval(() => {
             fetch(`/api/scan/${currentScanId}/status`)
                 .then(response => response.json())
                 .then(status => {
                     updateProgress(status);
                     
-                    if (status.status === 'completed' || status.status === 'error') {
-                        clearInterval(progressInterval);
-                        if (status.status === 'completed') {
-                            showResults(status);
-                        } else {
-                            alert('Scan échoué: ' + status.error_message);
-                        }
+                    if (status.status === 'completed') {
+                        stopProgressTracking();
+                        showResults(status);
+                    } else if (status.status === 'error') {
+                        stopProgressTracking();
+                        alert(`Scan échoué: ${status.error_message}`);
+                        hideProgressSection();
                     }
                 })
-                .catch(error => {
-                    console.error('Error checking status:', error);
-                });
-        }, 2000);
+                .catch(error => console.error('Error checking status:', error));
+        }, INTERVAL_TIME);
+    }
+
+    function stopProgressTracking() {
+        if (progressInterval) {
+            clearInterval(progressInterval);
+            progressInterval = null;
+        }
     }
 
     function updateProgress(status) {
         const progress = status.progress || 0;
-        document.getElementById('progressBar').style.width = progress + '%';
-        document.getElementById('progressText').textContent = progress + '%';
         
-        document.getElementById('scanDetails').innerHTML = `
+        elements.progressBar.style.width = `${progress}%`;
+        elements.progressText.textContent = `${progress}%`;
+        
+        const scanTypeDisplay = SCAN_TYPE_NAMES[status.scan_type] || status.scan_type;
+        elements.scanDetails.innerHTML = `
             <p><strong>Cible:</strong> ${status.target}</p>
-            <p><strong>Type:</strong> ${status.scan_type}</p>
+            <p><strong>Type:</strong> ${scanTypeDisplay}</p>
+            <p><strong>Phase:</strong> ${status.current_phase || 'En cours...'}</p>
             <p><strong>Statut:</strong> ${status.status}</p>
         `;
     }
@@ -174,22 +228,31 @@
     function showResults(status) {
         fetch(`/api/scan/${currentScanId}/report`)
             .then(response => response.json())
-            .then(report => {
-                displayResults(report);
-            })
-            .catch(error => {
-                console.error('Error loading report:', error);
-            });
+            .then(report => displayResults(report))
+            .catch(error => console.error('Error loading report:', error));
     }
 
     function displayResults(report) {
         const summary = report.summary || {};
         const vulnerabilities = report.vulnerabilities || {};
+        const scanConfig = report.scan_config || {};
+        const scanType = scanConfig.scan_type || summary.scan_type || 'full';
         
-        let resultsHTML = `
+        let resultsHTML = buildResultsHTML(summary, scanType, vulnerabilities);
+        
+        elements.resultsContent.innerHTML = resultsHTML;
+        elements.resultsSection.style.display = 'block';
+    }
+
+    function buildResultsHTML(summary, scanType, vulnerabilities) {
+        let html = `
             <div class="results-summary">
                 <h4>Résumé du Scan</h4>
                 <div class="summary-grid">
+                    <div class="summary-item">
+                        <span class="summary-label">Type de Scan:</span>
+                        <span>${SCAN_TYPE_NAMES[scanType] || scanType}</span>
+                    </div>
                     <div class="summary-item">
                         <span class="summary-label">Niveau de Risque:</span>
                         <span class="risk-level ${summary.risk_level?.toLowerCase()}">${summary.risk_level || 'N/A'}</span>
@@ -206,47 +269,72 @@
             </div>
         `;
 
-        // Ajouter les vulnérabilités par catégorie
+        // Add vulnerabilities by severity
         for (const [severity, vulns] of Object.entries(vulnerabilities)) {
-            if (vulns.length > 0) {
-                resultsHTML += `
-                    <div class="vulnerability-category ${severity}">
-                        <h5>${severity.toUpperCase()} (${vulns.length})</h5>
-                        <div class="vuln-list">
-                `;
-                
-                vulns.forEach(vuln => {
-                    resultsHTML += `
-                        <div class="vuln-item">
-                            <div class="vuln-header">
-                                <span class="vuln-type">${vuln.type}</span>
-                                <span class="vuln-severity ${vuln.severity}">${vuln.severity}</span>
-                            </div>
-                            <div class="vuln-details">
-                                <p><strong>URL:</strong> ${vuln.url}</p>
-                                <p><strong>Description:</strong> ${vuln.description}</p>
-                                ${vuln.parameter ? `<p><strong>Paramètre:</strong> ${vuln.parameter}</p>` : ''}
-                                <p><strong>Evidence:</strong> ${vuln.evidence}</p>
-                            </div>
-                        </div>
-                    `;
-                });
-                
-                resultsHTML += `</div></div>`;
+            if (vulns && vulns.length > 0) {
+                html += buildVulnerabilityCategoryHTML(severity, vulns);
             }
         }
 
-        document.getElementById('resultsContent').innerHTML = resultsHTML;
-        document.getElementById('resultsSection').style.display = 'block';
+        return html;
     }
 
-    function resetForm() {
-        document.getElementById('scanForm').reset();
-        document.getElementById('progressSection').style.display = 'none';
-        document.getElementById('resultsSection').style.display = 'none';
-        if (progressInterval) {
-            clearInterval(progressInterval);
-        }
+    function buildVulnerabilityCategoryHTML(severity, vulns) {
+        let html = `
+            <div class="vulnerability-category ${severity}">
+                <h5>${severity.toUpperCase()} (${vulns.length})</h5>
+                <div class="vuln-list">
+        `;
+        
+        vulns.forEach(vuln => {
+            html += `
+                <div class="vuln-item">
+                    <div class="vuln-header">
+                        <span class="vuln-type">${escapeHtml(vuln.type)}</span>
+                        <span class="vuln-severity ${escapeHtml(vuln.severity)}">${escapeHtml(vuln.severity)}</span>
+                    </div>
+                    <div class="vuln-details">
+                        <p><strong>URL:</strong> ${escapeHtml(vuln.url)}</p>
+                        <p><strong>Description:</strong> ${escapeHtml(vuln.description)}</p>
+                        ${vuln.parameter ? `<p><strong>Paramètre:</strong> ${escapeHtml(vuln.parameter)}</p>` : ''}
+                        <p><strong>Evidence:</strong> ${escapeHtml(vuln.evidence)}</p>
+                    </div>
+                </div>
+            `;
+        });
+        
+        html += `</div></div>`;
+        return html;
+    }
+
+    // ==================== Helper Functions ====================
+    function showProgressSection() {
+        elements.progressSection.style.display = 'block';
+        elements.resultsSection.style.display = 'none';
+    }
+
+    function hideProgressSection() {
+        elements.progressSection.style.display = 'none';
+    }
+
+    // Global function for onclick handlers
+    window.resetForm = function() {
+        elements.scanForm.reset();
+        hideProgressSection();
+        elements.resultsSection.style.display = 'none';
+        stopProgressTracking();
+        currentScanId = null;
+    };
+
+    function escapeHtml(text) {
+        const map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+        return text ? text.toString().replace(/[&<>"']/g, m => map[m]) : '';
     }
 </script>
 {% endblock %}
