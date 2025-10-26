@@ -676,62 +676,160 @@
 </script>
 
 <style>
+/* Modern Gradient Background */
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
 /* Styles spécifiques pour la page des résultats */
 .results-container {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 20px auto;
     padding: 0 20px;
 }
 
 .results-header {
+    background: rgba(255, 255, 255, 0.95);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px 35px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
     flex-wrap: wrap;
     gap: 20px;
 }
 
 .results-header h1 {
-    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
 }
 
 .results-actions {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
+}
+
+.results-actions .btn {
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.results-actions .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
 }
 
 .loading-section {
     text-align: center;
-    padding: 60px 20px;
+    padding: 100px 20px;
     color: white;
+}
+
+.loading-section .spinner {
+    border: 6px solid rgba(255, 255, 255, 0.3);
+    border-top: 6px solid white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
 .error-section {
     margin: 20px 0;
 }
 
+/* Card Styles */
+.card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    padding: 25px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.scan-date {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.card-body {
+    padding: 30px;
+}
+
 .summary-card .summary-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
 }
 
 .summary-item {
     display: flex;
     align-items: center;
-    gap: 15px;
-    padding: 20px;
-    background: #f8f9fa;
-    border-radius: 10px;
-    border-left: 4px solid #667eea;
+    gap: 20px;
+    padding: 25px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    border-left: 5px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.summary-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
 }
 
 .summary-icon {
-    font-size: 2rem;
-    color: #667eea;
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .summary-content {
@@ -741,79 +839,159 @@
 .summary-label {
     font-weight: 600;
     color: #6c757d;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .summary-value {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     font-weight: bold;
     color: #2d3748;
 }
 
+.summary-value.risk-level {
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 1rem;
+}
+
+.summary-value.risk-level.critical {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+    color: white;
+}
+
+.summary-value.risk-level.high {
+    background: linear-gradient(135deg, #ffa500, #ff8800);
+    color: white;
+}
+
+.summary-value.risk-level.medium {
+    background: linear-gradient(135deg, #ffd93d, #ffb347);
+    color: white;
+}
+
+.summary-value.risk-level.low {
+    background: linear-gradient(135deg, #51cf66, #40c057);
+    color: white;
+}
+
 .stats-card .vulnerability-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
 }
 
 .stat-item {
     text-align: center;
-    padding: 20px;
-    border-radius: 10px;
+    padding: 30px 20px;
+    border-radius: 20px;
     color: white;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
 }
 
-.stat-item.critical { background: #e53e3e; }
-.stat-item.high { background: #ed8936; }
-.stat-item.medium { background: #ecc94b; }
-.stat-item.low { background: #48bb78; }
-.stat-item.info { background: #4299e1; }
+.stat-item::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+    transition: all 0.5s ease;
+}
+
+.stat-item:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.stat-item:hover::before {
+    top: -40%;
+    left: -40%;
+}
+
+.stat-item.critical { background: linear-gradient(135deg, #ff6b6b, #ee5a6f); }
+.stat-item.high { background: linear-gradient(135deg, #ffa500, #ff8800); }
+.stat-item.medium { background: linear-gradient(135deg, #ffd93d, #ffb347); }
+.stat-item.low { background: linear-gradient(135deg, #51cf66, #40c057); }
+.stat-item.info { background: linear-gradient(135deg, #4299e1, #3182ce); }
 
 .stat-count {
-    font-size: 2rem;
+    font-size: 3rem;
     font-weight: bold;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 .stat-label {
-    font-size: 0.9rem;
-    opacity: 0.9;
+    font-size: 0.85rem;
+    opacity: 0.95;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
 }
 
 .vulnerability-nav {
-    margin: 30px 0;
+    margin: 40px 0 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
 }
 
 .tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
 }
 
 .tab {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 12px 20px;
-    background: white;
-    border: 2px solid #e2e8f0;
-    border-radius: 8px;
+    gap: 10px;
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border: none;
+    border-radius: 15px;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-weight: 500;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #4a5568;
+}
+
+.tab:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .tab.active {
-    border-color: #667eea;
-    background: #667eea;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
 }
 
 .tab-count {
-    background: rgba(255, 255, 255, 0.2);
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    min-width: 28px;
+    text-align: center;
+}
+
+.tab.active .tab-count {
+    background: rgba(255, 255, 255, 0.3);
 }
 
 .vulnerabilities-container {
@@ -830,17 +1008,35 @@
 
 .vuln-item {
     background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
     cursor: pointer;
     transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.vuln-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+    transition: left 0.5s ease;
 }
 
 .vuln-item:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+    transform: translateY(-5px);
+    border-color: #667eea;
+}
+
+.vuln-item:hover::before {
+    left: 100%;
 }
 
 .vuln-header {
@@ -862,17 +1058,48 @@
 }
 
 .vuln-parameter {
-    background: #edf2f7;
-    padding: 2px 8px;
-    border-radius: 4px;
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e0);
+    padding: 4px 12px;
+    border-radius: 20px;
     font-size: 0.8rem;
     color: #4a5568;
+    font-weight: 600;
 }
 
 .vuln-meta {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.vuln-severity {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.vuln-severity.critical { 
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f); 
+    color: white; 
+}
+
+.vuln-severity.high { 
+    background: linear-gradient(135deg, #ffa500, #ff8800); 
+    color: white; 
+}
+
+.vuln-severity.medium { 
+    background: linear-gradient(135deg, #ffd93d, #ffb347); 
+    color: white; 
+}
+
+.vuln-severity.low { 
+    background: linear-gradient(135deg, #51cf66, #40c057); 
+    color: white; 
 }
 
 .vuln-preview .vuln-description {

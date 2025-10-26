@@ -22,6 +22,74 @@ if not os.path.exists(app.config['UPLOAD_FOLDER']):
 # Stockage des scans en cours (en mémoire)
 active_scans = {}
 
+# Load existing reports into active_scans on startup
+def load_existing_reports():
+    """Load existing scan reports from the reports folder"""
+    if not os.path.exists(app.config['UPLOAD_FOLDER']):
+        print("Reports folder does not exist")
+        return
+    
+    try:
+        count = 0
+        for filename in os.listdir(app.config['UPLOAD_FOLDER']):
+            if filename.startswith('scan_') and filename.endswith('.json'):
+                try:
+                    filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+                    
+                    # Extract scan_id and timestamp from filename
+                    # Format: scan_{uuid}_{date}_{time}.json
+                    # Example: scan_222709ca-416d-4c3b-9d7f-90dbc447e167_20251026_001644.json
+                    parts = filename.replace('scan_', '').replace('.json', '').split('_')
+                    scan_id = '_'.join(parts[:-2])  # Everything except last 2 parts (date and time)
+                    timestamp = '_'.join(parts[-2:])  # Last 2 parts (date and time)
+                    print(f"Loading report: {filename}, scan_id: {scan_id}")
+                    
+                    with open(filepath, 'r', encoding='utf-8') as f:
+                        report_data = json.load(f)
+                    
+                    summary = report_data.get('summary', {})
+                    
+                    # Extract start_time from report scan_date
+                    start_time = report_data.get('scan_date')
+                    if not start_time:
+                        # Fallback to summary scan_date
+                        start_time = summary.get('scan_date')
+                    if not start_time:
+                        # Last fallback: parse from filename
+                        try:
+                            date_str = timestamp.replace('_', ' ')
+                            start_time = datetime.strptime(date_str, '%Y%m%d %H%M%S').isoformat()
+                        except:
+                            start_time = datetime.now().isoformat()
+                    
+                    # Add to active_scans
+                    active_scans[scan_id] = {
+                        'status': 'completed',
+                        'target': report_data.get('target', 'Unknown'),
+                        'scan_type': 'full',  # Default, could be stored in report
+                        'start_time': start_time,
+                        'end_time': start_time,  # Approximate
+                        'progress': 100,
+                        'current_phase': 'Scan completed',
+                        'vulnerability_count': summary.get('total_vulnerabilities', 0),
+                        'risk_level': summary.get('risk_level', 'UNKNOWN'),
+                        'report_file': filename,
+                        'summary': summary
+                    }
+                    count += 1
+                    
+                except Exception as e:
+                    print(f"Error loading report {filename}: {e}")
+                    continue
+        
+        print(f"Successfully loaded {count} scan reports")
+                    
+    except Exception as e:
+        print(f"Error loading existing reports: {e}")
+
+# Load existing reports on startup
+load_existing_reports()
+
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -33,6 +101,10 @@ def scan_page():
 @app.route('/history')
 def history_page():
     return render_template('history.html')
+
+@app.route('/results.html')
+def results_page():
+    return render_template('results.html')
 
 @app.route('/api/scan', methods=['POST'])
 def start_scan():
